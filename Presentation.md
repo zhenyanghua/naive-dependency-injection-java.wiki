@@ -44,8 +44,9 @@ public class ClassDetail {
 
 ### 1. Create the container
 ```java
-public class ApplicationContext {
-    private static ApplicationContext context;
+public enum ApplicationContext {
+    CONTEXT;
+
     private Map<Class<?>, ClassDetail> classes = new HashMap<>();
     private Map<Class<?>, Object> instances = new HashMap<>();
     private Map<Class<?>, Set<Class<?>>> classInterfaces = new HashMap<>();
@@ -54,9 +55,9 @@ public class ApplicationContext {
 
 ### 2. Register the classes
 ```java
-public class ApplicationContext {
+public enum ApplicationContext {
     // ...
-    private ApplicationContext(final ClassDetail[] details) throws ClassNotFoundException {
+    public void init(final ClassDetail[] details) throws ClassNotFoundException {
         for (final ClassDetail detail: details) {
             final Class<?> clazz = Class.forName(detail.getClassName());
 
@@ -67,24 +68,9 @@ public class ApplicationContext {
 }
 ```
 
-### 3. Create context accessor
+### 3. Create instance accessor
 ```java
-public class ApplicationContext {
-    // ...
-    public static ApplicationContext getContext(final ClassDetail[] details) throws ClassNotFoundException {
-        if (context == null) {
-            context = new ApplicationContext(details);
-            System.out.println("This creates a context singleton.");
-        }
-        
-        return context;
-    }
-}
-```
-
-### 4. Create instance accessor
-```java
-public class ApplicationContext {
+public enum ApplicationContext {
     // ...
     public <T> T getInstance(final Class<T> clazz) throws ClassNotFoundException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
     

@@ -42,7 +42,7 @@ public class ClassDetail {
 }
 ```
 
-### 1. Create the container
+### 2. Create the container
 ```java
 public enum ApplicationContext {
     CONTEXT;
@@ -53,7 +53,7 @@ public enum ApplicationContext {
 }
 ```
 
-### 2. Register the classes
+### 3. Register the classes
 ```java
 public enum ApplicationContext {
     // ...
@@ -68,7 +68,7 @@ public enum ApplicationContext {
 }
 ```
 
-### 3. Create instance accessor
+### 4. Create instance accessor
 ```java
 public enum ApplicationContext {
     // ...
